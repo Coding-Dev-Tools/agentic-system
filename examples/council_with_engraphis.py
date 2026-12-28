@@ -3,7 +3,7 @@
 Runs a real-ish model council review and persists the verdict to Engraphis,
 then recalls it. Skips gracefully if Engraphis isn't installed.
 
-    pip install agentic-system engraphis
+    pip install git+https://github.com/Coding-Dev-Tools/agentic-system.git "engraphis[all]"
     python examples/council_with_engraphis.py
 """
 
@@ -52,7 +52,7 @@ from agentic_system.council import CouncilService, CouncilRequest, make_engraphi
 try:
     import engraphis  # noqa: F401
 except ImportError:
-    print("Engraphis not installed -- run `pip install engraphis` to see persistence.")
+    print('Engraphis not installed -- run `pip install "engraphis[all]"` to see persistence.')
     hook = None
 else:
     hook = make_engraphis_persist_hook()
