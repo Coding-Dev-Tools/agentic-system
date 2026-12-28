@@ -21,23 +21,17 @@ implement — so it works with Hermes, your own agent, or a custom runtime.
 
 ## Install
 
-**From GitHub** (available now — PyPI publication is the final pending step):
-
-```bash
-pip install agentic-system            # core: pydantic + PyYAML
-# pip install "agentic-system[engraphis]"   # optional: council verdict persistence (once Engraphis is on PyPI)
-# pip install "agentic-system[embeddings]"  # optional: semantic no-progress detection
-```
-
-Until the package is on PyPI, install the wheel/sdist from the [releases page](https://github.com/Coding-Dev-Tools/agentic-system/releases), or from source:
+**From GitHub** (requires Python 3.10 or newer):
 
 ```bash
 pip install git+https://github.com/Coding-Dev-Tools/agentic-system.git
-# extras:
+# For council verdict persistence, install the full Engraphis companion:
+pip install "engraphis[all]"
+# Optional: semantic no-progress detection in agentic-system itself:
 pip install "agentic-system[embeddings] @ git+https://github.com/Coding-Dev-Tools/agentic-system.git"
-# council verdict persistence (install the companion from its GitHub first):
-pip install git+https://github.com/Coding-Dev-Tools/engraphis.git
 ```
+
+You can also install agentic-system's wheel/sdist from the [releases page](https://github.com/Coding-Dev-Tools/agentic-system/releases). The orchestration layer can run alone; the full Engraphis package includes its supported local extras.
 
 ## Wire it into your agent (the four ports)
 
@@ -180,8 +174,7 @@ they show up in recall/why/timeline alongside everything else your agent knows.
 
 ```bash
 pip install git+https://github.com/Coding-Dev-Tools/agentic-system.git   # the orchestration layer
-pip install git+https://github.com/Coding-Dev-Tools/engraphis.git          # the memory engine (base install is enough)
-# (replace with `pip install agentic-system` / `pip install engraphis` once both are on PyPI)
+pip install "engraphis[all]"                                           # full local memory engine
 ```
 
 ```python
@@ -195,9 +188,9 @@ decision = svc.review(CouncilRequest(subject_type="PR", content=diff, risk_level
 Zero-config: `make_engraphis_persist_hook()` writes to Engraphis's default DB
 (`ENGRAPHIS_DB_PATH`), auto-creates the `hermes-council` workspace, and **never
 crashes the council** — if Engraphis isn't installed or can't be built, the hook
-becomes a no-op and logs a warning. Real semantic recall needs `engraphis[mcp]`;
-the base install uses a deterministic embedder fallback (still durable, just not
-semantic-search-ranked).
+becomes a no-op and logs a warning. The recommended `engraphis[all]` installation
+includes the dependencies for semantic recall; the base install uses a
+deterministic embedder fallback. Hosted services have separate requirements.
 
 ### Optional: semantic no-progress detection
 
